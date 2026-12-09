@@ -8,8 +8,10 @@
 - [ ] Product variants, richer catalog filtering, and inventory audit trail
 - [x] Basic skin-type discovery questionnaire and non-medical product recommendations
 - [ ] Password reset and stronger production session strategy
-- [ ] Expand automated tests and resolve all CI findings
-- [ ] Accessibility, SEO, image optimization, and performance review
+- [x] Expand backend regression tests for profile updates, duplicate registration, shipping threshold, and inventory-safe cancellation
+- [ ] Add end-to-end browser tests and complete a broader accessibility/security review
+- [x] SEO foundations: Persian metadata, canonical URL, social previews, dynamic sitemap, and robots rules
+- [ ] Accessibility, image optimization, and performance review
 - [ ] Production deployment, backups, monitoring, and operational documentation
 - [ ] Integrate a real payment provider only after provider selection and secure credentials are available
 
