@@ -1,7 +1,8 @@
 from django.contrib import admin
 from django.db import transaction
 from django.db.models import F
-from catalog.models import Product\nfrom .models import Order, OrderItem
+from catalog.models import Product
+from .models import Order, OrderItem
 
 
 class OrderItemInline(admin.TabularInline):
