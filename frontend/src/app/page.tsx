@@ -19,9 +19,9 @@ export default function Home() {
   const [sortOrder, setSortOrder] = useState("default");
 
   useEffect(() => {
-    setCartItems(readCart());
     const refreshCart = () => setCartItems(readCart());
     window.addEventListener("lumiere-cart-updated", refreshCart);
+    window.requestAnimationFrame(refreshCart);
     fetch(`${apiBase()}/api/v1/products/`)
       .then(async response => {
         if (!response.ok) throw new Error("catalog unavailable");
