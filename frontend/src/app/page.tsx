@@ -27,7 +27,7 @@ export default function Home() {
         const data = await response.json();
         const rows = Array.isArray(data) ? data : data.results;
         if (Array.isArray(rows) && rows.length) {
-          setProducts(rows.map((item: {id:number;name:string;subtitle:string;price:number;category:string;image_url:string;stock:number}) => ({
+          setProducts(rows.map((item: {id:number;slug:string;name:string;subtitle:string;price:number;category:string;image_url:string;stock:number}) => ({
             id: item.id, slug: item.slug, name: item.name, subtitle: item.subtitle, price: item.price,
             category: item.category, image: item.image_url, stock: item.stock,
           })));
