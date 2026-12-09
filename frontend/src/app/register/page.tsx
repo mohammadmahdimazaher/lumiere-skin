@@ -2,10 +2,12 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 type ApiErrors = Record<string, string[] | string>;
 
 export default function RegisterPage() {
+  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -36,9 +38,10 @@ export default function RegisterPage() {
         const first = Object.values(details).flat()[0];
         throw new Error(typeof first === "string" ? first : "ثبت‌نام انجام نشد. اطلاعات را بررسی کن.");
       }
-      setSuccess("حساب کاربری با موفقیت ساخته شد. خوش آمدی!");
-      setPassword("");
-      setConfirm("");
+      sessionStorage.setItem("lumiere_auth_token", data.token);
+      sessionStorage.setItem("lumiere_user", JSON.stringify(data.user));
+      setSuccess("حساب ساخته شد؛ در حال انتقال به پنل کاربری...");
+      router.replace("/account");
     } catch (err) {
       setError(err instanceof Error ? err.message : "ارتباط با سرور برقرار نشد.");
     } finally {
