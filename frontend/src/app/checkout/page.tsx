@@ -20,7 +20,8 @@ export default function CheckoutPage() {
   const [error,setError] = useState("");
   const [loading,setLoading] = useState(false);
   const [order,setOrder] = useState<{order_number:string;total:number}|null>(null);
-  const [items, setItems] = useState<CartItem[]>([]);\n  useEffect(() => setItems(readCart()), []);
+  const [items, setItems] = useState<CartItem[]>([]);
+  useEffect(() => setItems(readCart()), []);
   const subtotal = items.reduce((sum,item)=>sum+item.price*item.quantity,0);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -46,7 +47,8 @@ export default function CheckoutPage() {
         throw new Error(typeof first === "string" ? first : "ثبت سفارش انجام نشد؛ موجودی محصولات را بررسی کن.");
       }
       setOrder(data);
-      writeCart([]);\n      setItems([]);
+      writeCart([]);
+      setItems([]);
     } catch(err) {
       setError(err instanceof Error ? err.message : "ارتباط با سرور برقرار نشد.");
     } finally { setLoading(false); }
