@@ -1,9 +1,9 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { readCart, writeCart } from "@/lib/cart";
+import { CartItem, readCart, writeCart } from "@/lib/cart";
 import { toman } from "@/lib/products";
 
 const apiBase = () => (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").split("/api/v1")[0].replace(/\/$/, "");
@@ -20,7 +20,7 @@ export default function CheckoutPage() {
   const [error,setError] = useState("");
   const [loading,setLoading] = useState(false);
   const [order,setOrder] = useState<{order_number:string;total:number}|null>(null);
-  const items = typeof window === "undefined" ? [] : readCart();
+  const [items, setItems] = useState<CartItem[]>([]);\n  useEffect(() => setItems(readCart()), []);
   const subtotal = items.reduce((sum,item)=>sum+item.price*item.quantity,0);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -46,7 +46,7 @@ export default function CheckoutPage() {
         throw new Error(typeof first === "string" ? first : "ثبت سفارش انجام نشد؛ موجودی محصولات را بررسی کن.");
       }
       setOrder(data);
-      writeCart([]);
+      writeCart([]);\n      setItems([]);
     } catch(err) {
       setError(err instanceof Error ? err.message : "ارتباط با سرور برقرار نشد.");
     } finally { setLoading(false); }
