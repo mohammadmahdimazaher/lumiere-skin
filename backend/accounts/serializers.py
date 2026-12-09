@@ -1,9 +1,10 @@
-from django.contrib.auth import get_user_model
-from django.core.exceptions import ValidationError as DjangoValidationError
+from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
 User = get_user_model()
+
 
 class RegisterSerializer(serializers.Serializer):
     full_name = serializers.CharField(max_length=150)
@@ -34,3 +35,27 @@ class RegisterSerializer(serializers.Serializer):
         user.set_password(validated_data["password"])
         user.save()
         return user
+
+
+class LoginSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True, trim_whitespace=False)
+
+    def validate(self, attrs):
+        email = attrs["email"].strip().lower()
+        user = authenticate(request=self.context.get("request"), username=email, password=attrs["password"])
+        if not user:
+            raise serializers.ValidationError("ایمیل یا رمز عبور صحیح نیست.")
+        if not user.is_active:
+            raise serializers.ValidationError("این حساب کاربری غیرفعال است.")
+        attrs["user"] = user
+        return attrs
+
+
+class ProfileSerializer(serializers.ModelSerializer):
+    full_name = serializers.CharField(source="first_name", max_length=150)
+
+    class Meta:
+        model = User
+        fields = ["id", "full_name", "email"]
+        read_only_fields = ["id", "email"]
