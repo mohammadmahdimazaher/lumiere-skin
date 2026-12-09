@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useParams } from "next/navigation";
 import { CartItem, readCart, writeCart } from "@/lib/cart";
 import { toman } from "@/lib/products";
@@ -40,7 +41,7 @@ export default function ProductDetailPage() {
 
   return <main className="product-detail-page">
     <header className="account-header"><Link className="wordmark" href="/">LUMIÈRE <span>SKIN</span></Link><Link href="/cart">سبد خرید</Link></header>
-    <div className="product-detail"><div className="product-detail-image"><img src={product.image_url} alt={product.name}/></div>
+    <div className="product-detail"><div className="product-detail-image"><Image src={product.image_url} alt={product.name} width={1000} height={1000} unoptimized/></div>
       <section className="product-detail-copy"><p className="eyebrow">{product.category}</p><h1>{product.name}</h1><p className="product-detail-subtitle">{product.subtitle}</p><strong className="product-detail-price">{toman(product.price)}</strong>
         <p className="product-detail-description">{product.description}</p>
         <p className="detail-stock">{product.stock>0 ? "موجودی: " + new Intl.NumberFormat("fa-IR").format(product.stock) : "در حال حاضر ناموجود"}</p>
