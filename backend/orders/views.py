@@ -3,7 +3,7 @@ from django.db.models import F
 from rest_framework import mixins, permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from .models import Order
+from catalog.models import Product\nfrom .models import Order
 from .serializers import CreateOrderSerializer, OrderSerializer
 
 
