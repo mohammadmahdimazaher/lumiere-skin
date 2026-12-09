@@ -13,6 +13,14 @@ class RegistrationTests(APITestCase):
         self.assertTrue(response.data["token"])
         self.assertTrue(get_user_model().objects.filter(email="new@example.com").exists())
 
+    def test_registration_rejects_duplicate_email_case_insensitively(self):
+        get_user_model().objects.create_user(username="existing@example.com", email="existing@example.com", password="SafePass!2026")
+        response = self.client.post("/api/v1/auth/register/", {
+            "full_name": "کاربر تکراری", "email": "EXISTING@example.com",
+            "password": "SafePass!2026", "password_confirm": "SafePass!2026",
+        }, format="json")
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
     def test_registration_rejects_mismatched_passwords(self):
         response = self.client.post("/api/v1/auth/register/", {
             "full_name": "کاربر آزمایشی", "email": "new@example.com",
@@ -52,6 +60,14 @@ class AuthenticationTests(APITestCase):
         response = self.client.get("/api/v1/auth/me/")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["email"], "member@example.com")
+
+    def test_profile_can_be_updated(self):
+        from rest_framework.authtoken.models import Token
+        token = Token.objects.create(user=self.user)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {token.key}")
+        response = self.client.patch("/api/v1/auth/me/", {"full_name": "نام تازه"}, format="json")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["full_name"], "نام تازه")
 
     def test_logout_revokes_token(self):
         from rest_framework.authtoken.models import Token
