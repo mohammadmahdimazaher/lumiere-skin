@@ -12,4 +12,4 @@ class ProductApiTests(TestCase):
         Product.objects.all().update(is_active=False)
         response = APIClient().get("/api/v1/products/")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(response.data["results"]), 0)
+        self.assertEqual(len(response.data), 0)
