@@ -66,6 +66,14 @@ export default function AccountPage() {
     }
   }
 
+  async function cancelOrder(orderId: number) {
+    const token = sessionStorage.getItem("lumiere_auth_token");
+    if (!token) return router.replace("/login");
+    const response = await fetch(`${apiBase()}/api/v1/orders/${orderId}/cancel/`, { method: "POST", headers: { Authorization: `Token ${token}` } });
+    if (response.ok) setOrders(current => current.map(order => order.id === orderId ? { ...order, status: "cancelled" } : order));
+    else setError("لغو سفارش انجام نشد؛ ممکن است سفارش وارد مرحله پردازش شده باشد.");
+  }
+
   async function logout() {
     const token = sessionStorage.getItem("lumiere_auth_token");
     if (token) {
@@ -102,7 +110,7 @@ export default function AccountPage() {
         </form>
         <div className="account-orders">
           <h2>سفارش‌های من</h2>
-          {orders.length === 0 ? <p>هنوز سفارشی ثبت نکرده‌ای.</p> : orders.map(order => <article className="order-card" key={order.id}><div><strong>سفارش {order.order_number}</strong><small>{new Date(order.created_at).toLocaleDateString("fa-IR")}</small></div><p>{order.items.map(item => `${item.product_name} × ${item.quantity}`).join("، ")}</p><div className="order-card-bottom"><span>{new Intl.NumberFormat("fa-IR").format(order.total)} تومان</span><span>{order.payment_status === "pending" ? "در انتظار پرداخت" : order.payment_status}</span><span>{order.status === "pending" ? "در انتظار تأیید" : order.status}</span></div></article>)}
+          {orders.length === 0 ? <p>هنوز سفارشی ثبت نکرده‌ای.</p> : orders.map(order => <article className="order-card" key={order.id}><div><strong>سفارش {order.order_number}</strong><small>{new Date(order.created_at).toLocaleDateString("fa-IR")}</small></div><p>{order.items.map(item => `${item.product_name} × ${item.quantity}`).join("، ")}</p><div className="order-card-bottom"><span>{new Intl.NumberFormat("fa-IR").format(order.total)} تومان</span><span>{order.payment_status === "pending" ? "در انتظار پرداخت" : order.payment_status}</span><span>{order.status === "pending" ? "در انتظار تأیید" : order.status === "cancelled" ? "لغو شده" : order.status}</span></div>{order.status === "pending" && order.payment_status === "pending" && <button className="remove-item" onClick={() => cancelOrder(order.id)}>لغو سفارش</button>}</article>)}
           <Link className="primary-button" href="/#products">مشاهده محصولات</Link>
         </div>
       </section>
