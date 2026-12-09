@@ -37,7 +37,18 @@ class OrderApiTests(APITestCase):
         self.product.refresh_from_db()
         self.assertEqual(self.product.stock, 5)
 
-    def test_customer_can_cancel_pending_order_and_restore_stock(self):\n        created = self.client.post("/api/v1/orders/", self.payload(), format="json")\n        order_id = created.data["id"]\n        self.product.refresh_from_db()\n        self.assertEqual(self.product.stock, 3)\n        response = self.client.post(f"/api/v1/orders/{order_id}/cancel/")\n        self.assertEqual(response.status_code, status.HTTP_200_OK)\n        self.assertEqual(response.data["status"], Order.Status.CANCELLED)\n        self.product.refresh_from_db()\n        self.assertEqual(self.product.stock, 5)\n\n    def test_customer_only_sees_own_orders(self):
+    def test_customer_can_cancel_pending_order_and_restore_stock(self):
+        created = self.client.post("/api/v1/orders/", self.payload(), format="json")
+        order_id = created.data["id"]
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock, 3)
+        response = self.client.post(f"/api/v1/orders/{order_id}/cancel/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["status"], Order.Status.CANCELLED)
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock, 5)
+
+    def test_customer_only_sees_own_orders(self):
         self.client.post("/api/v1/orders/", self.payload(), format="json")
         response = self.client.get("/api/v1/orders/")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
