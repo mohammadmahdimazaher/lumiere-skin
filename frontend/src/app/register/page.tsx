@@ -24,7 +24,7 @@ export default function RegisterPage() {
     }
     setLoading(true);
     try {
-      const base = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+      const base = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").replace(/\\/api\\/v1\\/?$/, "").replace(/\\/$/, "");
       const response = await fetch(`${base}/api/v1/auth/register/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -66,7 +66,7 @@ export default function RegisterPage() {
           {success && <p className="auth-message success" role="status">{success}</p>}
           <button className="auth-submit" type="submit" disabled={loading}>{loading ? "در حال ساخت حساب..." : "ساخت حساب کاربری"}</button>
         </form>
-        <p className="auth-foot">قبلاً حساب ساخته‌ای؟ <Link href="/">بازگشت به فروشگاه</Link></p>
+        <p className="auth-foot">قبلاً حساب ساخته‌ای؟ <Link href="/">ورود به حساب</Link></p>
         <small className="auth-note">LUMIÈRE SKIN یک پروژه نمایشی و نمونه‌کار است.</small>
       </section>
       <aside className="auth-aside"><span>THE ART OF SKINCARE</span><p>مراقبت آگاهانه،<br/><em>از همین‌جا آغاز می‌شود.</em></p></aside>
