@@ -90,9 +90,21 @@ export default function AccountPage() {
   async function cancelOrder(orderId: number) {
     const token = sessionStorage.getItem("lumiere_auth_token");
     if (!token) return router.replace("/login");
-    const response = await fetch(`${apiBase()}/api/v1/orders/${orderId}/cancel/`, { method: "POST", headers: { Authorization: `Token ${token}` } });
-    if (response.ok) setOrders(current => current.map(order => order.id === orderId ? { ...order, status: "cancelled" } : order));
-    else setError("لغو سفارش انجام نشد؛ ممکن است سفارش وارد مرحله پردازش شده باشد.");
+    setError("");
+    try {
+      const response = await fetch(`${apiBase()}/api/v1/orders/${orderId}/cancel/`, {
+        method: "POST",
+        headers: { Authorization: `Token ${token}` },
+      });
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.detail || "لغو سفارش انجام نشد؛ ممکن است سفارش وارد مرحله پردازش شده باشد.");
+      }
+      const updated = await response.json() as CustomerOrder;
+      setOrders(current => current.map(order => order.id === orderId ? updated : order));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "ارتباط با سرور برقرار نشد.");
+    }
   }
 
   async function logout() {
