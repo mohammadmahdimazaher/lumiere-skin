@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 type SkinProduct = { id:number; slug:string; name:string; subtitle:string; category:string; price:number; image_url:string; skin_types:string[] };
 const apiBase = () => (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").split("/api/v1")[0].replace(/\/$/, "");
@@ -51,7 +52,7 @@ export default function SkinQuizPage() {
       </form> : <div className="quiz-results">
         <h2>پیشنهادهای اولیه برای پوست {skinType==="dry"?"خشک":skinType==="combination"?"مختلط":skinType==="sensitive"?"حساس":"معمولی"}</h2>
         <p>این پیشنهادها صرفاً بر اساس پاسخ‌های انتخابی و اطلاعات نمونه محصولات هستند و جایگزین نظر متخصص پوست نیستند.{sensitive==="yes"?" پیش از استفاده از محصول جدید، تست حساسیت و بررسی ترکیبات را در نظر بگیر.":""}</p>
-        <div className="quiz-product-list">{products.map(product=><Link className="quiz-product" href={"/products/"+product.slug} key={product.id}><img src={product.image_url} alt={product.name}/><span><strong>{product.name}</strong><small>{product.subtitle}</small></span></Link>)}</div>
+        <div className="quiz-product-list">{products.map(product=><Link className="quiz-product" href={"/products/"+product.slug} key={product.id}><Image src={product.image_url} alt={product.name} width={75} height={85} unoptimized/><span><strong>{product.name}</strong><small>{product.subtitle}</small></span></Link>)}</div>
         <button className="outline-button" onClick={()=>setSubmitted(false)}>تغییر پاسخ‌ها</button>
       </div>}
       <small className="auth-note">این ابزار نمایشی است و تشخیص یا توصیه پزشکی ارائه نمی‌کند.</small>
