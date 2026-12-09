@@ -21,7 +21,12 @@ export default function CheckoutPage() {
   const [loading,setLoading] = useState(false);
   const [order,setOrder] = useState<{order_number:string;total:number}|null>(null);
   const [items, setItems] = useState<CartItem[]>([]);
-  useEffect(() => setItems(readCart()), []);
+  useEffect(() => {
+    const refresh = () => setItems(readCart());
+    window.addEventListener("lumiere-cart-updated", refresh);
+    window.requestAnimationFrame(refresh);
+    return () => window.removeEventListener("lumiere-cart-updated", refresh);
+  }, []);
   const subtotal = items.reduce((sum,item)=>sum+item.price*item.quantity,0);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
