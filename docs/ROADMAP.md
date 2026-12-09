@@ -1,12 +1,17 @@
 # Implementation roadmap
 
-1. Repository foundation and security defaults
-2. Django API, catalog, product variants, inventory, and admin
-3. Next.js Persian RTL storefront and product discovery
-4. Cart, shipping, checkout, and order lifecycle
-5. Customer accounts and order history
-6. Automated tests, accessibility, performance, and SEO
-7. Deployment, backups, monitoring, and operational documentation
+- [x] Repository foundation and basic Django/Next.js setup
+- [x] Django product API, basic inventory fields, and admin
+- [x] Persian RTL storefront with API-backed catalog
+- [x] Customer registration, login, profile, and logout
+- [x] Browser cart, shipping calculation, checkout, order lifecycle, and order history
+- [ ] Product variants, richer catalog filtering, and inventory audit trail
+- [ ] Skin-type discovery questionnaire and non-medical recommendation experience
+- [ ] Password reset and stronger production session strategy
+- [ ] Expand automated tests and resolve all CI findings
+- [ ] Accessibility, SEO, image optimization, and performance review
+- [ ] Production deployment, backups, monitoring, and operational documentation
+- [ ] Integrate a real payment provider only after provider selection and secure credentials are available
 
 ## Boundaries
 - Fictional portfolio/demo brand; sample data is illustrative.
