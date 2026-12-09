@@ -12,7 +12,10 @@ export default function Home() {
   const [products, setProducts] = useState<StoreProduct[]>(demoProducts.map(product => ({ ...product, slug: "", stock: 0 })));
   const [catalogReady, setCatalogReady] = useState(false);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [notice, setNotice] = useState("");\n  const [searchTerm, setSearchTerm] = useState("");\n  const [categoryFilter, setCategoryFilter] = useState("all");\n  const [sortOrder, setSortOrder] = useState("default");
+  const [notice, setNotice] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [sortOrder, setSortOrder] = useState("default");
 
   useEffect(() => {
     setCartItems(readCart());
@@ -35,7 +38,10 @@ export default function Home() {
     return () => window.removeEventListener("lumiere-cart-updated", refreshCart);
   }, []);
 
-  const categories = Array.from(new Set(products.map(product => product.category).filter(Boolean)));\n  const filteredProducts = products.filter(product => (categoryFilter === "all" || product.category === categoryFilter) && (product.name + " " + product.subtitle).toLocaleLowerCase().includes(searchTerm.toLocaleLowerCase())).sort((a,b) => sortOrder === "low" ? a.price-b.price : sortOrder === "high" ? b.price-a.price : 0);\n\n  function addToCart(product: StoreProduct) {
+  const categories = Array.from(new Set(products.map(product => product.category).filter(Boolean)));
+  const filteredProducts = products.filter(product => (categoryFilter === "all" || product.category === categoryFilter) && (product.name + " " + product.subtitle).toLocaleLowerCase().includes(searchTerm.toLocaleLowerCase())).sort((a,b) => sortOrder === "low" ? a.price-b.price : sortOrder === "high" ? b.price-a.price : 0);
+
+  function addToCart(product: StoreProduct) {
     if (!catalogReady) {
       setNotice("برای فعال شدن سفارش، ابتدا محصولات نمونه را در بک‌اند بارگذاری کن.");
       return;
