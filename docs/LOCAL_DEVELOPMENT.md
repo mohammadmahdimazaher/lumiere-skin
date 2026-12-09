@@ -30,7 +30,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. The root `.env.example` documents the frontend API URL and backend environment variables. Set `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` for local use.
+Open http://localhost:3000. The root `.env.example` documents the frontend API URL, public site URL, and backend environment variables. Set `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` and `NEXT_PUBLIC_SITE_URL=http://localhost:3000` for local use. Set `NEXT_PUBLIC_SITE_URL` to the canonical HTTPS domain before production deployment.
 
 ## Main routes
 
