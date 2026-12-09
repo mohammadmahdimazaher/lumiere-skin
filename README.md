@@ -11,12 +11,12 @@ A premium Persian-first skincare e-commerce portfolio project.
 - API: REST under `/api/v1/`
 
 ## Implemented
-- Responsive Persian RTL storefront with API-backed product catalog and search-ready catalog endpoint
+- Responsive Persian RTL storefront with API-backed catalog, product detail, search, category filtering, and price sorting\n- Non-medical skin discovery questionnaire with illustrative product recommendations
 - Demo catalog seeding command and Django product administration
 - Customer registration, login, profile editing, and logout
 - Session-scoped browser authentication token handling
 - Persistent browser cart, quantity controls, stock validation, shipping calculation, and checkout form
-- Authenticated order creation, order history, stock decrement, and Django order administration
+- Authenticated order creation, order history, cancellation with stock restoration, stock decrement, and Django order administration
 - Orders are always created as unpaid/pending; no live payment gateway is connected
 - GitHub Actions checks for backend and frontend
 
