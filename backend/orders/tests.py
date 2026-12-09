@@ -55,6 +55,10 @@ class OrderApiTests(APITestCase):
         self.assertEqual(response.data["status"], Order.Status.CANCELLED)
         self.product.refresh_from_db()
         self.assertEqual(self.product.stock, 5)
+        second_cancel = self.client.post(f"/api/v1/orders/{order_id}/cancel/")
+        self.assertEqual(second_cancel.status_code, status.HTTP_400_BAD_REQUEST)
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock, 5)
 
     def test_customer_only_sees_own_orders(self):
         other = get_user_model().objects.create_user(
