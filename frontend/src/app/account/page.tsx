@@ -4,14 +4,14 @@ import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-type Profile = { id: number; full_name: string; email: string };
+type Profile = { id: number; full_name: string; email: string };\ntype CustomerOrder = { id: number; order_number: string; total: number; status: string; payment_status: string; created_at: string; items: { product_name: string; quantity: number; line_total: number }[] };
 
 const apiBase = () => (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000")
   .replace(/\/api\/v1\/?$/, "").replace(/\/$/, "");
 
 export default function AccountPage() {
   const router = useRouter();
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);\n  const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
