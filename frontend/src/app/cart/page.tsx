@@ -8,7 +8,12 @@ import { toman } from "@/lib/products";
 
 export default function CartPage() {
   const [items, setItems] = useState<CartItem[]>([]);
-  useEffect(() => setItems(readCart()), []);
+  useEffect(() => {
+    const refresh = () => setItems(readCart());
+    window.addEventListener("lumiere-cart-updated", refresh);
+    window.requestAnimationFrame(refresh);
+    return () => window.removeEventListener("lumiere-cart-updated", refresh);
+  }, []);
   function update(next: CartItem[]) {
     setItems(next);
     writeCart(next);
