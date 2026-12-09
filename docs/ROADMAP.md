@@ -2,11 +2,11 @@
 
 - [x] Repository foundation and basic Django/Next.js setup
 - [x] Django product API, basic inventory fields, and admin
-- [x] Persian RTL storefront with API-backed catalog
+- [x] Persian RTL storefront with API-backed catalog, product detail, search, category filter, and price sorting
 - [x] Customer registration, login, profile, and logout
-- [x] Browser cart, shipping calculation, checkout, order lifecycle, and order history
+- [x] Browser cart, shipping calculation, checkout, order lifecycle, customer cancellation with stock restoration, and order history
 - [ ] Product variants, richer catalog filtering, and inventory audit trail
-- [ ] Skin-type discovery questionnaire and non-medical recommendation experience
+- [x] Basic skin-type discovery questionnaire and non-medical product recommendations
 - [ ] Password reset and stronger production session strategy
 - [ ] Expand automated tests and resolve all CI findings
 - [ ] Accessibility, SEO, image optimization, and performance review
