@@ -2,16 +2,29 @@
 
 A premium Persian-first skincare e-commerce portfolio project.
 
-> LUMIÈRE SKIN is a fictional demonstration brand. Product information, prices, imagery, and customer data are illustrative.
+> LUMIÈRE SKIN is a fictional demonstration brand. Product information, prices, imagery, and customer data are illustrative and must not be treated as real skincare advice or commercial offers.
 
 ## Stack
-- Frontend: Next.js App Router, React, TypeScript
+- Frontend: Next.js App Router, React, TypeScript, Persian RTL
 - Backend: Django and Django REST Framework
-- Database: PostgreSQL (SQLite for local development)
+- Database: PostgreSQL in production; SQLite for local development
 - API: REST under `/api/v1/`
 
-## Project status
-Initial repository setup is in progress. See `docs/ROADMAP.md` for the implementation plan.
+## Implemented
+- Responsive Persian RTL storefront with API-backed product catalog and search-ready catalog endpoint
+- Demo catalog seeding command and Django product administration
+- Customer registration, login, profile editing, and logout
+- Session-scoped browser authentication token handling
+- Persistent browser cart, quantity controls, stock validation, shipping calculation, and checkout form
+- Authenticated order creation, order history, stock decrement, and Django order administration
+- Orders are always created as unpaid/pending; no live payment gateway is connected
+- GitHub Actions checks for backend and frontend
+
+## Local setup
+See [docs/LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md).
 
 ## Security
-Never commit real credentials, `.env` files, payment secrets, or real customer data. Use `.env.example` files for placeholders.
+Never commit real credentials, `.env` files, payment secrets, or real customer data. Use `.env.example` for placeholders. Configure a strong `DJANGO_SECRET_KEY`, production hosts, HTTPS, and PostgreSQL before deployment.
+
+## Project status
+Core demo shopping flow is implemented. Product variants, skin discovery, password reset, real payment integration, production deployment, and full performance/accessibility review remain planned.
