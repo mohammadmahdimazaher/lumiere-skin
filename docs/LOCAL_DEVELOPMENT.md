@@ -2,18 +2,47 @@
 
 ## Backend
 
-1. Create and activate a Python virtual environment.
-2. Install dependencies with `pip install -r requirements.txt` from the backend directory.
-3. Run `python manage.py migrate`.
-4. Create an admin user with `python manage.py createsuperuser`.
-5. Start with `python manage.py runserver`.
+From the repository root:
+
+```bash
+cd backend
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+# source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo_products
+python manage.py createsuperuser
+python manage.py runserver
+```
 
 The API is available at http://127.0.0.1:8000/api/v1/ and the admin at http://127.0.0.1:8000/admin/.
 
 ## Frontend
 
-1. Run `npm install` in frontend.
-2. Run `npm run dev`.
-3. Open http://localhost:3000.
+In a second terminal:
 
-Copy the root `.env.example` values as needed. Never commit real environment files or credentials.
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. The root `.env.example` documents the frontend API URL and backend environment variables. Set `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` for local use.
+
+## Main routes
+
+- Storefront: `/`
+- Register: `/register`
+- Login: `/login`
+- Customer account and order history: `/account`
+- Cart: `/cart`
+- Checkout: `/checkout`
+
+## Demo checkout
+
+A customer must register or log in before placing an order. Checkout validates product availability and reserves stock when the order is created. Shipping is 85,000 toman below 2,000,000 toman and free at or above that threshold. Payment remains pending because no payment provider is configured.
+
+Never commit real environment files, credentials, or customer data.
