@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.db import transaction
 from django.db.models import F
-from .models import Order, OrderItem
+from catalog.models import Product\nfrom .models import Order, OrderItem
 
 
 class OrderItemInline(admin.TabularInline):
@@ -26,6 +26,6 @@ class OrderAdmin(admin.ModelAdmin):
             super().save_model(request, obj, form, change)
             if change and previous_status != Order.Status.CANCELLED and obj.status == Order.Status.CANCELLED:
                 for item in obj.items.all():
-                    item.product.__class__.objects.filter(pk=item.product_id).update(
+                    Product.objects.filter(pk=item.product_id).update(
                         stock=F("stock") + item.quantity
                     )
