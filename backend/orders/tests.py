@@ -31,6 +31,14 @@ class OrderApiTests(APITestCase):
         self.product.refresh_from_db()
         self.assertEqual(self.product.stock, 3)
 
+    def test_free_shipping_applies_at_threshold(self):
+        self.product.price = 1_000_000
+        self.product.save(update_fields=["price"])
+        response = self.client.post("/api/v1/orders/", self.payload(quantity=2), format="json")
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(response.data["shipping_cost"], 0)
+        self.assertEqual(response.data["total"], 2_000_000)
+
     def test_order_rejects_quantity_above_stock(self):
         response = self.client.post("/api/v1/orders/", self.payload(quantity=6), format="json")
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
