@@ -7,7 +7,7 @@ class ProductApiTests(TestCase):
     def test_active_products_are_public(self):
         response = APIClient().get("/api/v1/products/")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(response.data["results"]), 1)
+        self.assertEqual(len(response.data), 1)
     def test_inactive_products_are_hidden(self):
         Product.objects.all().update(is_active=False)
         response = APIClient().get("/api/v1/products/")
