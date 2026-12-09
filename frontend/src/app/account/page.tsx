@@ -33,6 +33,8 @@ export default function AccountPage() {
       const data = await response.json() as Profile;
       setProfile(data);
       setName(data.full_name);
+      const orderResponse = await fetch(`${apiBase()}/api/v1/orders/`, { headers: { Authorization: `Token ${token}` } });
+      if (orderResponse.ok) setOrders(await orderResponse.json() as CustomerOrder[]);
     }).catch(err => {
       sessionStorage.removeItem("lumiere_auth_token");
       sessionStorage.removeItem("lumiere_user");
@@ -100,7 +102,7 @@ export default function AccountPage() {
         </form>
         <div className="account-orders">
           <h2>سفارش‌های من</h2>
-          <p>هنوز سفارشی ثبت نکرده‌ای. بعد از فعال شدن ثبت سفارش، تاریخچه خریدهایت اینجا نمایش داده می‌شود.</p>
+          {orders.length === 0 ? <p>هنوز سفارشی ثبت نکرده‌ای.</p> : orders.map(order => <article className="order-card" key={order.id}><div><strong>سفارش {order.order_number}</strong><small>{new Date(order.created_at).toLocaleDateString("fa-IR")}</small></div><p>{order.items.map(item => `${item.product_name} × ${item.quantity}`).join("، ")}</p><div className="order-card-bottom"><span>{new Intl.NumberFormat("fa-IR").format(order.total)} تومان</span><span>{order.payment_status === "pending" ? "در انتظار پرداخت" : order.payment_status}</span><span>{order.status === "pending" ? "در انتظار تأیید" : order.status}</span></div></article>)}
           <Link className="primary-button" href="/#products">مشاهده محصولات</Link>
         </div>
       </section>
