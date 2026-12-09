@@ -17,29 +17,50 @@ export default function AccountPage() {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [ordersError, setOrdersError] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
+    let active = true;
     const token = sessionStorage.getItem("lumiere_auth_token");
     if (!token) {
       router.replace("/login");
-      return;
+      return () => { active = false; };
     }
-    fetch(`${apiBase()}/api/v1/auth/me/`, {
-      headers: { Authorization: `Token ${token}` },
-    }).then(async response => {
-      if (!response.ok) throw new Error("نشست شما معتبر نیست؛ دوباره وارد شوید.");
-      const data = await response.json() as Profile;
-      setProfile(data);
-      setName(data.full_name);
-      const orderResponse = await fetch(`${apiBase()}/api/v1/orders/`, { headers: { Authorization: `Token ${token}` } });
-      if (orderResponse.ok) setOrders(await orderResponse.json() as CustomerOrder[]);
-    }).catch(err => {
-      sessionStorage.removeItem("lumiere_auth_token");
-      sessionStorage.removeItem("lumiere_user");
-      setError(err instanceof Error ? err.message : "دریافت اطلاعات حساب ناموفق بود.");
-    }).finally(() => setLoading(false));
+
+    async function loadAccount() {
+      try {
+        const response = await fetch(`${apiBase()}/api/v1/auth/me/`, {
+          headers: { Authorization: `Token ${token}` },
+        });
+        if (!response.ok) throw new Error("نشست شما معتبر نیست؛ دوباره وارد شوید.");
+        const data = await response.json() as Profile;
+        if (!active) return;
+        setProfile(data);
+        setName(data.full_name);
+
+        try {
+          const orderResponse = await fetch(`${apiBase()}/api/v1/orders/`, {
+            headers: { Authorization: `Token ${token}` },
+          });
+          if (!orderResponse.ok) throw new Error("دریافت سفارش‌ها در حال حاضر ممکن نیست.");
+          const orderData = await orderResponse.json() as CustomerOrder[];
+          if (active) setOrders(orderData);
+        } catch {
+          if (active) setOrdersError("اطلاعات حساب دریافت شد، اما بارگذاری سفارش‌ها ناموفق بود.");
+        }
+      } catch (err) {
+        sessionStorage.removeItem("lumiere_auth_token");
+        sessionStorage.removeItem("lumiere_user");
+        if (active) setError(err instanceof Error ? err.message : "دریافت اطلاعات حساب ناموفق بود.");
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    void loadAccount();
+    return () => { active = false; };
   }, [router]);
 
   async function saveProfile(event: FormEvent<HTMLFormElement>) {
@@ -110,6 +131,7 @@ export default function AccountPage() {
         </form>
         <div className="account-orders">
           <h2>سفارش‌های من</h2>
+          {ordersError && <p className="auth-message error" role="status">{ordersError}</p>}
           {orders.length === 0 ? <p>هنوز سفارشی ثبت نکرده‌ای.</p> : orders.map(order => <article className="order-card" key={order.id}><div><strong>سفارش {order.order_number}</strong><small>{new Date(order.created_at).toLocaleDateString("fa-IR")}</small></div><p>{order.items.map(item => `${item.product_name} × ${item.quantity}`).join("، ")}</p><div className="order-card-bottom"><span>{new Intl.NumberFormat("fa-IR").format(order.total)} تومان</span><span>{order.payment_status === "pending" ? "در انتظار پرداخت" : order.payment_status}</span><span>{order.status === "pending" ? "در انتظار تأیید" : order.status === "cancelled" ? "لغو شده" : order.status}</span></div>{order.status === "pending" && order.payment_status === "pending" && <button className="remove-item" onClick={() => cancelOrder(order.id)}>لغو سفارش</button>}</article>)}
           <Link className="primary-button" href="/#products">مشاهده محصولات</Link>
         </div>
