@@ -41,4 +41,4 @@ class OrderApiTests(APITestCase):
         self.client.post("/api/v1/orders/", self.payload(), format="json")
         response = self.client.get("/api/v1/orders/")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(len(response.data), 1)
