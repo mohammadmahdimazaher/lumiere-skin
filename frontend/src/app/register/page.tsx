@@ -66,7 +66,7 @@ export default function RegisterPage() {
           {success && <p className="auth-message success" role="status">{success}</p>}
           <button className="auth-submit" type="submit" disabled={loading}>{loading ? "در حال ساخت حساب..." : "ساخت حساب کاربری"}</button>
         </form>
-        <p className="auth-foot">قبلاً حساب ساخته‌ای؟ <Link href="/">ورود به حساب</Link></p>
+        <p className="auth-foot">قبلاً حساب ساخته‌ای؟ <Link href="/login">ورود به حساب</Link></p>
         <small className="auth-note">LUMIÈRE SKIN یک پروژه نمایشی و نمونه‌کار است.</small>
       </section>
       <aside className="auth-aside"><span>THE ART OF SKINCARE</span><p>مراقبت آگاهانه،<br/><em>از همین‌جا آغاز می‌شود.</em></p></aside>
