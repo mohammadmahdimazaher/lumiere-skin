@@ -49,7 +49,14 @@ class OrderApiTests(APITestCase):
         self.assertEqual(self.product.stock, 5)
 
     def test_customer_only_sees_own_orders(self):
+        other = get_user_model().objects.create_user(
+            username="other@example.com", email="other@example.com", password="SafePass!2026"
+        )
+        other_token = Token.objects.create(user=other)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {other_token.key}")
         self.client.post("/api/v1/orders/", self.payload(), format="json")
+        own_token = Token.objects.get(user=self.user)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {own_token.key}")
         response = self.client.get("/api/v1/orders/")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data), 1)
+        self.assertEqual(len(response.data), 0)
