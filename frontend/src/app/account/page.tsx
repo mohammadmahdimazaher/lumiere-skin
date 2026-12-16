@@ -126,7 +126,7 @@ export default function AccountPage() {
     <main className="account-page">
       <header className="account-header">
         <Link className="wordmark" href="/">LUMIÈRE <span>SKIN</span></Link>
-        <button className="account-logout" onClick={logout}>خروج از حساب</button>
+        <nav className="account-nav"><Link href="/">صفحه اصلی</Link><Link href="/cart">سبد خرید</Link><button className="account-logout" onClick={logout}>خروج از حساب</button></nav>
       </header>
       <section className="account-content">
         <p className="eyebrow">YOUR ACCOUNT</p>
