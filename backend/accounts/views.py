@@ -7,7 +7,7 @@ from .serializers import LoginSerializer, ProfileSerializer, RegisterSerializer
 
 
 def user_payload(user):
-    return {"id": user.pk, "full_name": user.first_name, "email": user.email}
+    return {"id": user.pk, "full_name": user.first_name, "email": user.email, "phone": getattr(getattr(user, "profile", None), "phone", "")}
 
 
 class RegisterView(generics.GenericAPIView):
