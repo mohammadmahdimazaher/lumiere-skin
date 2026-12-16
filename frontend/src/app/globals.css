@@ -542,3 +542,50 @@ html,body,button,input,textarea,select,
 :lang(en),.brand-wordmark,.logo-wordmark,.english-wordmark{
  font-family:"Cormorant Garamond","DM Sans",serif!important;
 }
+
+
+/* LUMIERE — intentional obsidian accents, without overpowering porcelain */
+.luxury-header{
+ background:linear-gradient(110deg,rgba(20,25,34,.97),rgba(35,43,56,.97))!important;
+ color:#f4f6fa!important;
+}
+.luxury-header a,.luxury-header button{color:#f4f6fa!important}
+.announcement{
+ background:linear-gradient(90deg,#111722,#283447 50%,#111722)!important;
+}
+.luxury-routine{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(130,151,184,.22),transparent 56%),
+  linear-gradient(120deg,#111722,#252f40 55%,#111722)!important;
+}
+.luxury-footer{
+ background:linear-gradient(110deg,#0d121b,#202b3b 58%,#101722)!important;
+}
+.product-card,.product-tile,.routine-card,.luxury-card{
+ border-top:3px solid rgba(24,31,43,.78)!important;
+}
+.product-card .price,.product-tile .price,
+.product-card [class*="price"],.product-tile [class*="price"]{
+ color:#182337!important;
+}
+button.primary,.button-primary,.luxury-button-primary,
+a.primary-button{
+ background:linear-gradient(135deg,#171d28,#303b4e)!important;
+ color:#f7f8fb!important;
+ border:1px solid rgba(255,255,255,.2)!important;
+ box-shadow:0 9px 24px rgba(8,15,27,.24),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+button.secondary,.button-secondary,.luxury-button-secondary{
+ background:linear-gradient(135deg,#f9fbfe,#e0e8f3)!important;
+ color:#1b2a40!important;
+ border:1px solid rgba(28,43,64,.2)!important;
+}
+.product-detail-copy,.auth-panel,.account-content,.checkout-panel,
+.quiz-panel,.cart-summary,.empty-cart{
+ border-top:3px solid rgba(23,30,42,.72)!important;
+}
+input:focus,textarea:focus,select:focus{
+ border-color:#29364b!important;
+ box-shadow:0 0 0 3px rgba(41,54,75,.12)!important;
+}
+::selection{background:#263449!important;color:#fff!important}
