@@ -29,7 +29,7 @@ export default function LoginPage() {
       }
       sessionStorage.setItem("lumiere_auth_token", data.token);
       sessionStorage.setItem("lumiere_user", JSON.stringify(data.user));
-      router.push("/account");
+      router.push("/");
     } catch (err) {
       setError(err instanceof Error ? err.message : "ارتباط با سرور برقرار نشد.");
     } finally {
