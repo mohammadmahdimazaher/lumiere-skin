@@ -339,3 +339,119 @@ body:after{
   backdrop-filter:none;
  }
 }
+
+
+/* LUMIERE — obsidian ceramic luxury accent system */
+:root{
+ --obsidian:#080b12;
+ --ceramic-black:#10141d;
+ --ceramic-ink:#171d29;
+ --ceramic-edge:rgba(222,232,248,.16);
+ --ceramic-glow:rgba(111,145,194,.16);
+}
+body:before{
+ background:
+  radial-gradient(ellipse at 14% 14%,rgba(75,103,145,.30) 0%,transparent 38%),
+  radial-gradient(ellipse at 86% 22%,rgba(89,86,130,.20) 0%,transparent 36%),
+  radial-gradient(ellipse at 72% 88%,rgba(50,83,130,.28) 0%,transparent 42%),
+  linear-gradient(132deg,#05070c 0%,#111722 38%,#171c28 63%,#070a10 100%)!important;
+}
+body:after{
+ opacity:.31;
+ background:
+  radial-gradient(ellipse at 50% 50%,transparent 28%,rgba(0,0,0,.68) 100%),
+  repeating-linear-gradient(125deg,transparent 0 82px,rgba(226,235,249,.045) 83px,transparent 85px),
+  repeating-linear-gradient(35deg,transparent 0 122px,rgba(226,235,249,.028) 123px,transparent 125px);
+}
+.luxury-header{
+ background:rgba(9,12,19,.94)!important;
+ color:#f2f4f8!important;
+ border-bottom:1px solid rgba(220,230,246,.13);
+ box-shadow:0 12px 38px rgba(0,0,0,.22);
+}
+.luxury-header a,.luxury-header button{color:#eef2f8}
+.announcement{
+ background:linear-gradient(90deg,#090c13,#1a2230 50%,#090c13)!important;
+ color:#e7edf7!important;
+ border-bottom:1px solid rgba(220,230,246,.12);
+}
+.luxury-hero{
+ background:
+  radial-gradient(ellipse at 78% 42%,rgba(75,105,151,.24),transparent 48%),
+  linear-gradient(112deg,rgba(10,13,20,.98) 0%,rgba(18,23,33,.97) 53%,rgba(29,37,51,.94) 100%)!important;
+ color:#f4f5f8!important;
+ border-color:rgba(221,231,247,.13)!important;
+}
+.luxury-hero h1,.luxury-hero h2,.luxury-hero h3,
+.luxury-hero p,.luxury-hero span{color:inherit}
+.luxury-intro{
+ background:linear-gradient(145deg,rgba(13,17,25,.97),rgba(27,34,47,.96))!important;
+ color:#e9edf4!important;
+ border-block:1px solid rgba(225,234,248,.10);
+}
+.luxury-intro h1,.luxury-intro h2,.luxury-intro h3,
+.luxury-intro p,.luxury-intro span{color:inherit}
+.luxury-products{
+ background:linear-gradient(135deg,rgba(11,14,21,.98),rgba(24,30,42,.97) 52%,rgba(12,16,24,.98))!important;
+ color:#f0f2f6!important;
+}
+.luxury-products h1,.luxury-products h2,.luxury-products h3,
+.luxury-products p,.luxury-products span{color:inherit}
+.luxury-routine{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(89,115,157,.26),transparent 55%),
+  linear-gradient(120deg,#05070c,#151d2b 55%,#080b12)!important;
+}
+.luxury-footer{
+ background:linear-gradient(110deg,#05070b,#121a27 58%,#06090f)!important;
+ border-top:1px solid rgba(220,231,248,.15);
+}
+.luxury-footer,.luxury-footer p,.luxury-footer a,.luxury-footer span,
+.luxury-footer h2,.luxury-footer h3{color:#e8edf5!important}
+/* Glossy black ceramic surfaces with restrained silver reflections */
+.product-card,.product-tile,.routine-card,.luxury-card{
+ background:linear-gradient(145deg,rgba(37,44,57,.98),rgba(11,14,21,.99))!important;
+ border:1px solid rgba(223,233,248,.15)!important;
+ box-shadow:0 18px 48px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.09)!important;
+ color:#f1f3f7!important;
+}
+.product-card h2,.product-card h3,.product-card p,
+.product-tile h2,.product-tile h3,.product-tile p{color:inherit}
+.product-card img,.product-tile img{border-radius:inherit}
+button.primary,.button-primary,.luxury-button-primary,
+a.primary-button{
+ background:linear-gradient(135deg,#dce4f1,#aebbd0)!important;
+ color:#101722!important;
+ border:1px solid rgba(255,255,255,.48)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.7);
+}
+button.secondary,.button-secondary,.luxury-button-secondary{
+ background:linear-gradient(145deg,#242c3a,#10151f)!important;
+ color:#f0f3f8!important;
+ border:1px solid rgba(220,232,250,.22)!important;
+}
+.auth-page,.account-page,.cart-page,.checkout-page,.product-detail-page,.quiz-page{
+ color:#eef2f8!important;
+}
+.auth-panel,.account-content,.checkout-panel,.quiz-panel,.cart-summary,.empty-cart,
+.account-header,.cart-item,.order-card,.quiz-product,.product-detail-copy{
+ background:linear-gradient(145deg,rgba(31,38,51,.97),rgba(10,14,22,.98))!important;
+ color:#edf1f7!important;
+ border:1px solid rgba(222,233,250,.15)!important;
+ box-shadow:0 22px 60px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.auth-panel h1,.auth-panel h2,.auth-panel p,.auth-panel label,
+.account-content h1,.account-content h2,.account-content p,
+.checkout-panel h1,.checkout-panel h2,.checkout-panel p,
+.cart-summary h2,.cart-summary p,.cart-item h3,.cart-item p,
+.product-detail-copy h1,.product-detail-copy h2,.product-detail-copy p{
+ color:inherit;
+}
+input,textarea,select{
+ background:rgba(5,8,14,.72)!important;
+ color:#f1f4f9!important;
+ border-color:rgba(220,232,249,.22)!important;
+}
+input::placeholder,textarea::placeholder{color:#9ba9bd!important}
+a:not(.luxury-header a){text-decoration-color:rgba(185,202,227,.45)}
+::selection{background:#aebdd4;color:#090d15}
