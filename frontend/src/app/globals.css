@@ -748,3 +748,48 @@ input:focus,textarea:focus,select:focus{
  .luxury-header:before{opacity:.42}
  .luxury-header{background-size:100% 100%}
 }
+
+
+/* LUMIERE — richer navy contour engraving across the full header */
+.luxury-header{
+ background:
+  repeating-radial-gradient(ellipse 125% 235% at 50% -155%,
+   transparent 0 23px,
+   rgba(20,46,82,.16) 24px 25px,
+   transparent 26px 36px),
+  repeating-radial-gradient(ellipse 88% 190% at 12% -115%,
+   transparent 0 29px,
+   rgba(20,46,82,.13) 30px 31px,
+   transparent 32px 43px),
+  repeating-radial-gradient(ellipse 95% 205% at 94% -130%,
+   transparent 0 32px,
+   rgba(20,46,82,.12) 33px 34px,
+   transparent 35px 47px),
+  rgba(255,255,255,.98)!important;
+}
+.luxury-header:before{
+ opacity:1!important;
+ background:
+  repeating-radial-gradient(ellipse 62% 175% at 4% -120%,
+   transparent 0 18px,
+   rgba(27,55,91,.18) 19px 20px,
+   transparent 21px 29px),
+  repeating-radial-gradient(ellipse 72% 190% at 98% -125%,
+   transparent 0 21px,
+   rgba(27,55,91,.16) 22px 23px,
+   transparent 24px 33px),
+  repeating-radial-gradient(ellipse 120% 260% at 52% -190%,
+   transparent 0 37px,
+   rgba(27,55,91,.075) 38px 39px,
+   transparent 40px 51px);
+}
+.luxury-header:after{
+ bottom:-9px;
+ height:18px;
+ border-bottom:4px solid #142e52;
+ filter:drop-shadow(0 3px 4px rgba(10,30,58,.2));
+}
+@media(max-width:600px){
+ .luxury-header:before{opacity:.68!important}
+ .luxury-header{background-size:100% 100%}
+}
