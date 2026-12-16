@@ -183,3 +183,67 @@ body{background:#f6f8fd;color:#091a38}
  .luxury-products{background:#eaf2ff}
  .luxury-art .art-glow{width:245px;height:245px}
 }
+
+
+/* LUMIERE — full-page atmospheric backgrounds across every route */
+:root{--page-ice:#eaf1fb;--page-blue:#dce9fa;--page-lavender:#e9e8fb;--page-silver:#dce5f1}
+body{
+ background:
+   radial-gradient(ellipse at 8% 12%,#dce9fb 0,transparent 28%),
+   radial-gradient(ellipse at 92% 38%,#e6e5fa 0,transparent 30%),
+   linear-gradient(145deg,#eaf1fb 0%,#f8faff 48%,#e3edf9 100%)!important;
+ background-attachment:fixed!important;
+}
+main{background:transparent}
+.auth-page,.account-page,.cart-page,.checkout-page,.product-detail-page,.quiz-page{
+ background:
+  radial-gradient(ellipse at 12% 18%,#cbdcf3 0,transparent 35%),
+  radial-gradient(ellipse at 88% 82%,#dcdafa 0,transparent 32%),
+  linear-gradient(135deg,#dce8f7 0%,#f7f9ff 52%,#e4eafa 100%)!important;
+ position:relative;
+ isolation:isolate;
+}
+.auth-page:before,.account-page:before,.cart-page:before,.checkout-page:before,.product-detail-page:before,.quiz-page:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.65;
+ background:repeating-linear-gradient(135deg,transparent 0 42px,#ffffff35 43px 44px);
+}
+.auth-panel,.account-content,.checkout-panel,.quiz-panel,.cart-summary,.empty-cart{
+ background:linear-gradient(145deg,#ffffff 0%,#f5f8ff 100%)!important;
+ border:1px solid #c7d8ef!important;
+ box-shadow:0 24px 70px #0b2d5724, inset 0 1px 0 #fff!important;
+}
+.account-header{background:linear-gradient(90deg,#fff,#edf4ff)!important}
+.cart-item,.order-card,.quiz-product{
+ background:linear-gradient(115deg,#fff,#f0f5fd)!important;
+ border-color:#c8d9ef!important;
+}
+.product-detail-image{
+ background:radial-gradient(circle at 50% 35%,#fff 0%,#d5e4f7 58%,#b8cce8 100%)!important;
+ box-shadow:0 22px 55px #143b6b20;
+ border:1px solid #c5d7ee;
+}
+.product-detail-copy{background:linear-gradient(145deg,#ffffffb8,#eaf2fd99);padding:30px!important;border-radius:8px}
+.luxury-intro{
+ background:
+  radial-gradient(ellipse at 50% 0%,#e5effd 0%,transparent 55%),
+  linear-gradient(180deg,#fff 0%,#edf3fc 100%)!important;
+}
+.luxury-products{
+ background:
+  radial-gradient(ellipse at 12% 15%,#d4e4f8 0%,transparent 42%),
+  radial-gradient(ellipse at 92% 85%,#deddf6 0%,transparent 38%),
+  linear-gradient(135deg,#e6effb,#f4f7fd 55%,#e1eafa)!important;
+}
+.luxury-routine{
+ background:
+  radial-gradient(circle at 12% 15%,#527fbd 0%,transparent 32%),
+  radial-gradient(circle at 90% 85%,#4c438d 0%,transparent 35%),
+  linear-gradient(120deg,#071832,#173f78 55%,#111d49)!important;
+}
+.luxury-footer{background:linear-gradient(110deg,#050f22,#153c70 58%,#071832)!important}
+@media(max-width:760px){
+ .auth-page,.account-page,.cart-page,.checkout-page,.product-detail-page,.quiz-page{
+  background:linear-gradient(155deg,#dce9fa,#f8faff 58%,#e5e7fa)!important;
+ }
+ .product-detail-copy{padding:20px!important}
+}
