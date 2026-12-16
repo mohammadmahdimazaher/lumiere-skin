@@ -1,0 +1,136 @@
+/* LUMIÈRE SKIN — Django Admin visual identity */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --lumiere-ink: #172b3a;
+  --lumiere-navy: #18384b;
+  --lumiere-blue: #315a70;
+  --lumiere-muted: #71818a;
+  --lumiere-cream: #f7f5ef;
+  --lumiere-paper: #fffefa;
+  --lumiere-line: #e7e5dc;
+  --lumiere-gold: #b89a64;
+  --lumiere-green: #61796b;
+  --lumiere-shadow: 0 12px 34px rgba(28, 48, 57, .07);
+}
+html, body { direction: rtl; }
+body, input, textarea, select, button, .button, .submit-row input {
+  font-family: "Vazirmatn", Tahoma, sans-serif !important;
+}
+body { background: var(--lumiere-cream); color: var(--lumiere-ink); }
+#container { min-width: 320px; }
+#header {
+  background: var(--lumiere-paper);
+  color: var(--lumiere-ink);
+  border-bottom: 1px solid var(--lumiere-line);
+  box-shadow: 0 4px 20px rgba(30, 48, 57, .035);
+  padding: 18px 30px;
+}
+#branding h1, #branding h1 a:link, #branding h1 a:visited {
+  color: var(--lumiere-ink);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+#branding h1 a:after { content: "  ·  پنل مدیریت فروشگاه"; color: var(--lumiere-gold); font-size: 12px; font-weight: 500; }
+#user-tools { color: var(--lumiere-muted); font-size: 12px; margin-top: 7px; }
+#user-tools a { color: var(--lumiere-blue); border-bottom: 1px solid #d9e0df; padding-bottom: 3px; }
+#user-tools a:hover { color: var(--lumiere-gold); }
+#content { padding: 30px 34px 50px; max-width: 1500px; margin: 0 auto; }
+#content h1 { color: var(--lumiere-ink); font-size: 25px; font-weight: 800; margin: 0 0 24px; }
+#content-main, #content-related { min-width: 0; }
+.module, .inline-group, .dashboard .module {
+  background: var(--lumiere-paper);
+  border: 1px solid var(--lumiere-line);
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: var(--lumiere-shadow);
+  margin-bottom: 22px;
+}
+.module h2, .module caption, .inline-group h2 {
+  background: #edf1ed;
+  color: var(--lumiere-ink);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--lumiere-line);
+}
+.module table { border-collapse: separate; border-spacing: 0; }
+.module th, .module td { padding: 13px 16px; border-bottom: 1px solid #efeee8; }
+.module tr:last-child th, .module tr:last-child td { border-bottom: 0; }
+.module tr:hover td, .module tr:hover th { background: #faf9f4; }
+#content a:link, #content a:visited { color: var(--lumiere-blue); }
+#content a:hover { color: var(--lumiere-gold); }
+a.addlink, .addlink { color: var(--lumiere-green) !important; font-weight: 700; }
+.addlink:before { content: "+ "; color: var(--lumiere-gold); }
+.object-tools a, .button, input[type=submit], input[type=button], .submit-row input, a.button {
+  background: var(--lumiere-navy) !important;
+  color: white !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  padding: 9px 16px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+.object-tools a:hover, .button:hover, input[type=submit]:hover, input[type=button]:hover, .submit-row input:hover {
+  background: var(--lumiere-green) !important;
+}
+.button.default, input[type=submit].default, .submit-row input.default { background: var(--lumiere-green) !important; }
+.breadcrumbs {
+  background: transparent;
+  color: var(--lumiere-muted);
+  padding: 0 0 20px;
+  font-size: 12px;
+}
+.breadcrumbs a { color: var(--lumiere-blue); }
+#changelist, #changelist-filter {
+  border: 1px solid var(--lumiere-line);
+  border-radius: 15px;
+  overflow: hidden;
+  background: var(--lumiere-paper);
+  box-shadow: var(--lumiere-shadow);
+}
+#changelist-filter { margin-right: 20px; }
+#changelist-filter h2 { background: #edf1ed; color: var(--lumiere-ink); }
+#changelist-filter h3 { color: var(--lumiere-muted); }
+#changelist-form .results { border-radius: 12px; overflow: hidden; }
+#changelist table thead th { background: #f1f3ef; color: var(--lumiere-ink); }
+#changelist table tbody tr:nth-child(even) { background: #fbfaf6; }
+#changelist table tbody tr:hover { background: #f0f3ef; }
+.paginator { padding: 14px; color: var(--lumiere-muted); }
+.form-row { padding: 16px 18px; border-bottom: 1px solid #efeee8; }
+fieldset.module { padding: 0; }
+fieldset.module .form-row:last-child { border-bottom: 0; }
+label { color: #435761; font-weight: 700; }
+input, textarea, select, .vTextField, .vLargeTextField {
+  border: 1px solid #dfe3dc !important;
+  border-radius: 9px !important;
+  padding: 9px 11px !important;
+  background: #fff !important;
+  color: var(--lumiere-ink) !important;
+  max-width: 100%;
+}
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid rgba(49, 90, 112, .14) !important;
+  border-color: var(--lumiere-blue) !important;
+}
+.selector, .selector-available, .selector-chosen { border-color: var(--lumiere-line) !important; border-radius: 12px; }
+.messagelist li { border-radius: 12px; margin: 0 0 12px; padding: 13px 17px; box-shadow: var(--lumiere-shadow); }
+.messagelist li.success { background: #eaf2eb; color: #345b43; }
+.messagelist li.error { background: #faece8; color: #8c4034; }
+.messagelist li.warning { background: #f8f1df; color: #795f2c; }
+.errornote, ul.errorlist { color: #a33d32; }
+#footer { padding: 24px; color: #89949a; text-align: center; }
+#footer:after { content: "LUMIÈRE SKIN  ·  مدیریت هوشمند، مراقبت ظریف"; font-size: 11px; }
+#nav-sidebar { background: var(--lumiere-paper); border-left: 1px solid var(--lumiere-line); }
+#nav-sidebar .current-app .section:link, #nav-sidebar .current-app .section:visited { background: #edf1ed; }
+@media (max-width: 767px) {
+  #header { padding: 15px 16px; }
+  #content { padding: 20px 14px 35px; }
+  #content h1 { font-size: 21px; }
+  #user-tools { float: none; text-align: right; line-height: 2.2; }
+  #changelist-filter { margin: 16px 0 0; width: auto; }
+  #changelist { overflow-x: auto; }
+  .object-tools { margin: 0 0 15px; }
+  .object-tools li { margin: 0 0 8px 6px; }
+}
