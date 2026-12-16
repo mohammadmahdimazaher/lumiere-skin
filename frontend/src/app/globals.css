@@ -455,3 +455,90 @@ input,textarea,select{
 input::placeholder,textarea::placeholder{color:#9ba9bd!important}
 a:not(.luxury-header a){text-decoration-color:rgba(185,202,227,.45)}
 ::selection{background:#aebdd4;color:#090d15}
+
+
+/* LUMIERE — soften obsidian into a balanced porcelain / charcoal palette */
+body:before{
+ background:
+  radial-gradient(ellipse at 12% 12%,rgba(112,151,204,.34) 0%,transparent 39%),
+  radial-gradient(ellipse at 88% 20%,rgba(151,143,199,.23) 0%,transparent 38%),
+  radial-gradient(ellipse at 74% 88%,rgba(91,132,184,.30) 0%,transparent 43%),
+  linear-gradient(132deg,#18263a 0%,#26364d 38%,#303b50 65%,#17263b 100%)!important;
+}
+body:after{opacity:.17!important}
+.luxury-header{
+ background:rgba(246,248,252,.96)!important;
+ color:#182337!important;
+ border-bottom:1px solid rgba(30,48,74,.12);
+ box-shadow:0 10px 32px rgba(8,20,39,.10);
+}
+.luxury-header a,.luxury-header button{color:#182337!important}
+.announcement{
+ background:linear-gradient(90deg,#26364d,#394960 50%,#26364d)!important;
+ color:#f4f6fa!important;
+}
+.luxury-hero{
+ background:
+  radial-gradient(ellipse at 78% 42%,rgba(103,143,197,.22),transparent 48%),
+  linear-gradient(112deg,rgba(239,244,251,.98) 0%,rgba(229,237,248,.97) 53%,rgba(204,218,237,.96) 100%)!important;
+ color:#17243a!important;
+}
+.luxury-hero h1,.luxury-hero h2,.luxury-hero h3,
+.luxury-hero p,.luxury-hero span{color:inherit}
+.luxury-intro{
+ background:linear-gradient(145deg,rgba(235,241,249,.97),rgba(213,225,241,.96))!important;
+ color:#1b2a40!important;
+}
+.luxury-intro h1,.luxury-intro h2,.luxury-intro h3,
+.luxury-intro p,.luxury-intro span{color:inherit}
+.luxury-products{
+ background:linear-gradient(135deg,rgba(218,229,243,.98),rgba(239,244,251,.97) 52%,rgba(214,226,242,.98))!important;
+ color:#1a2940!important;
+}
+.luxury-products h1,.luxury-products h2,.luxury-products h3,
+.luxury-products p,.luxury-products span{color:inherit}
+.luxury-routine{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(122,153,197,.34),transparent 55%),
+  linear-gradient(120deg,#1c2b41,#30445f 55%,#1a293e)!important;
+}
+.luxury-footer{
+ background:linear-gradient(110deg,#172438,#263a54 58%,#172438)!important;
+}
+.product-card,.product-tile,.routine-card,.luxury-card{
+ background:linear-gradient(145deg,rgba(249,251,254,.98),rgba(220,230,243,.98))!important;
+ border:1px solid rgba(38,59,88,.13)!important;
+ box-shadow:0 16px 38px rgba(12,28,51,.13),inset 0 1px 0 rgba(255,255,255,.9)!important;
+ color:#1b2a40!important;
+}
+.product-card h2,.product-card h3,.product-card p,
+.product-tile h2,.product-tile h3,.product-tile p{color:inherit}
+.auth-page,.account-page,.cart-page,.checkout-page,.product-detail-page,.quiz-page{
+ color:#1b2a40!important;
+}
+.auth-panel,.account-content,.checkout-panel,.quiz-panel,.cart-summary,.empty-cart,
+.account-header,.cart-item,.order-card,.quiz-product,.product-detail-copy{
+ background:linear-gradient(145deg,rgba(250,252,255,.98),rgba(225,234,246,.97))!important;
+ color:#1b2a40!important;
+ border:1px solid rgba(38,59,88,.13)!important;
+ box-shadow:0 18px 48px rgba(12,28,51,.14),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.auth-panel h1,.auth-panel h2,.auth-panel p,.auth-panel label,
+.account-content h1,.account-content h2,.account-content p,
+.checkout-panel h1,.checkout-panel h2,.checkout-panel p,
+.cart-summary h2,.cart-summary p,.cart-item h3,.cart-item p,
+.product-detail-copy h1,.product-detail-copy h2,.product-detail-copy p{color:inherit}
+input,textarea,select{
+ background:rgba(255,255,255,.92)!important;
+ color:#1b2a40!important;
+ border-color:rgba(38,59,88,.20)!important;
+}
+input::placeholder,textarea::placeholder{color:#718096!important}
+/* Persian-first typography: Vazirmatn for all interface text */
+html,body,button,input,textarea,select,
+*::placeholder{
+ font-family:"Vazirmatn","Tahoma",sans-serif!important;
+}
+:lang(en),.brand-wordmark,.logo-wordmark,.english-wordmark{
+ font-family:"Cormorant Garamond","DM Sans",serif!important;
+}
