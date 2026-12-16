@@ -793,3 +793,48 @@ input:focus,textarea:focus,select:focus{
  .luxury-header:before{opacity:.68!important}
  .luxury-header{background-size:100% 100%}
 }
+
+
+/* LUMIERE — refined, quiet contour detailing on the header */
+.luxury-header{
+  background:
+    radial-gradient(ellipse 82% 150% at 50% -104%,
+      transparent 72%,
+      rgba(20,46,82,.12) 72.35%,
+      transparent 72.8%),
+    radial-gradient(ellipse 104% 190% at 50% -118%,
+      transparent 73%,
+      rgba(20,46,82,.085) 73.25%,
+      transparent 73.65%),
+    radial-gradient(ellipse 128% 225% at 50% -133%,
+      transparent 73.5%,
+      rgba(20,46,82,.065) 73.75%,
+      transparent 74.1%),
+    rgba(255,255,255,.98)!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100%!important;
+}
+.luxury-header:before{
+  opacity:.55!important;
+  background:
+    radial-gradient(ellipse 52% 160% at 3% -100%,
+      transparent 76%,
+      rgba(20,46,82,.09) 76.35%,
+      transparent 76.8%),
+    radial-gradient(ellipse 58% 170% at 97% -108%,
+      transparent 76%,
+      rgba(20,46,82,.075) 76.35%,
+      transparent 76.8%)!important;
+}
+.luxury-header:after{
+  left:6%!important;
+  right:6%!important;
+  bottom:-7px!important;
+  height:14px!important;
+  border-bottom:2px solid #1b3558!important;
+  filter:none!important;
+}
+@media(max-width:600px){
+  .luxury-header:before{opacity:.35!important}
+  .luxury-header:after{left:8%!important;right:8%!important}
+}
