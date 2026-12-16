@@ -10,6 +10,7 @@ export default function RegisterPage() {
   const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
@@ -30,7 +31,7 @@ export default function RegisterPage() {
       const response = await fetch(`${base}/api/v1/auth/register/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ full_name: fullName, email, password, password_confirm: confirm }),
+        body: JSON.stringify({ full_name: fullName, email, phone, password, password_confirm: confirm }),
       });
       const data = await response.json();
       if (!response.ok) {
@@ -59,6 +60,8 @@ export default function RegisterPage() {
         <form className="auth-form" onSubmit={handleSubmit}>
           <label htmlFor="fullName">نام و نام خانوادگی</label>
           <input id="fullName" autoComplete="name" required maxLength={150} value={fullName} onChange={e => setFullName(e.target.value)} placeholder="نام شما" />
+          <label htmlFor="phone">شماره موبایل</label>
+          <input id="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={20} pattern="[0-9۰-۹+()\\-\\s]{8,20}" value={phone} onChange={e => setPhone(e.target.value)} placeholder="09xxxxxxxxx" dir="ltr" />
           <label htmlFor="email">ایمیل</label>
           <input id="email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com" dir="ltr" />
           <label htmlFor="password">رمز عبور</label>
