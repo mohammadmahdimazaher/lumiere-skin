@@ -2,6 +2,7 @@ from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
+from .models import UserProfile
 
 User = get_user_model()
 
@@ -9,6 +10,7 @@ User = get_user_model()
 class RegisterSerializer(serializers.Serializer):
     full_name = serializers.CharField(max_length=150)
     email = serializers.EmailField(max_length=150)
+    phone = serializers.CharField(max_length=20)
     password = serializers.CharField(write_only=True, min_length=8, trim_whitespace=False)
     password_confirm = serializers.CharField(write_only=True, trim_whitespace=False)
 
@@ -34,6 +36,7 @@ class RegisterSerializer(serializers.Serializer):
         user = User(username=email, email=email, first_name=full_name)
         user.set_password(validated_data["password"])
         user.save()
+        UserProfile.objects.create(user=user, phone=validated_data["phone"].strip())
         return user
 
 
@@ -54,8 +57,16 @@ class LoginSerializer(serializers.Serializer):
 
 class ProfileSerializer(serializers.ModelSerializer):
     full_name = serializers.CharField(source="first_name", max_length=150)
+    phone = serializers.CharField(source="profile.phone", max_length=20)
 
     class Meta:
         model = User
-        fields = ["id", "full_name", "email"]
+        fields = ["id", "full_name", "email", "phone"]
         read_only_fields = ["id", "email"]
+
+    def update(self, instance, validated_data):
+        profile_data = validated_data.pop("profile", {})
+        instance = super().update(instance, validated_data)
+        if "phone" in profile_data:
+            UserProfile.objects.update_or_create(user=instance, defaults={"phone": profile_data["phone"]})
+        return instance
