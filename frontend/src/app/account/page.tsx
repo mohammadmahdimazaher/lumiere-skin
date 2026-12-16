@@ -4,7 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-type Profile = { id: number; full_name: string; email: string };
+type Profile = { id: number; full_name: string; email: string; phone: string };
 type CustomerOrder = { id: number; order_number: string; total: number; status: string; payment_status: string; created_at: string; items: { product_name: string; quantity: number; line_total: number }[] };
 
 const apiBase = () => (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000")
@@ -15,6 +15,7 @@ export default function AccountPage() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [ordersError, setOrdersError] = useState("");
@@ -39,6 +40,7 @@ export default function AccountPage() {
         if (!active) return;
         setProfile(data);
         setName(data.full_name);
+        setPhone(data.phone || "");
 
         try {
           const orderResponse = await fetch(`${apiBase()}/api/v1/orders/`, {
@@ -74,7 +76,7 @@ export default function AccountPage() {
       const response = await fetch(`${apiBase()}/api/v1/auth/me/`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json", Authorization: `Token ${token}` },
-        body: JSON.stringify({ full_name: name }),
+        body: JSON.stringify({ full_name: name, phone }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error("ذخیره اطلاعات انجام نشد.");
@@ -135,6 +137,8 @@ export default function AccountPage() {
         <form className="auth-form account-form" onSubmit={saveProfile}>
           <label htmlFor="full_name">نام و نام خانوادگی</label>
           <input id="full_name" value={name} onChange={event => setName(event.target.value)} required maxLength={150}/>
+          <label htmlFor="phone">شماره تماس</label>
+          <input id="phone" type="tel" value={phone} onChange={event => setPhone(event.target.value)} required maxLength={20} dir="ltr"/>
           <label htmlFor="email">ایمیل</label>
           <input id="email" value={profile.email} readOnly dir="ltr"/>
           {message && <p className="auth-message success">{message}</p>}
