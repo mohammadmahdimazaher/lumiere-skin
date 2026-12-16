@@ -1,0 +1,8 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}LUMIÈRE SKIN | مدیریت فروشگاه{% endblock %}
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}"><span class="lumiere-mark">L</span><span class="lumiere-brand">LUMIÈRE <b>SKIN</b></span><small>پنل مدیریت فروشگاه</small></a></div>
+{% endblock %}
+{% block nav-global %}{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/css/lumiere-admin.css' %}">{% endblock %}
