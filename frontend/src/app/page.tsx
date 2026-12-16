@@ -95,7 +95,7 @@ export default function Home() {
       <Link className="wordmark" href="/">LUMIÈRE <span>SKIN</span></Link>
       <nav><a href="#products">محصولات</a><a href="#philosophy">فلسفه ما</a><a href="#routine">روتین پوستی</a></nav>
       <div className="header-actions">
-        {user ? <details className="user-menu"><summary><span className="user-avatar">{(user.full_name || user.email || "م").slice(0,1)}</span><span>{user.full_name || user.email}</span><span className="menu-chevron">⌄</span></summary><div className="user-dropdown"><p>حساب کاربری شما</p><Link href="/account">تنظیمات و اطلاعات حساب</Link><Link href="/cart">سبد خرید ({new Intl.NumberFormat("fa-IR").format(cartCount(cartItems))})</Link><button onClick={logout}>خروج از حساب</button></div></details> : <><Link className="account-link" href="/login">ورود</Link><Link className="account-link" href="/register">ثبت‌نام</Link></>}
+        {user ? <Link className="user-account-link" href="/account" aria-label="ورود به حساب کاربری"><span className="user-avatar">{(user.full_name || user.email || "م").slice(0,1)}</span><span>{user.full_name || user.email}</span></Link> : <><Link className="account-link" href="/login">ورود</Link><Link className="account-link" href="/register">ثبت‌نام</Link></>}
         <Link className="bag" href="/cart"><span className="bag-icon">♧</span> سبد خرید <b>{new Intl.NumberFormat("fa-IR").format(cartCount(cartItems))}</b></Link>
       </div>
     </header>
