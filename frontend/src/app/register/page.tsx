@@ -41,7 +41,7 @@ export default function RegisterPage() {
       sessionStorage.setItem("lumiere_auth_token", data.token);
       sessionStorage.setItem("lumiere_user", JSON.stringify(data.user));
       setSuccess("حساب ساخته شد؛ در حال انتقال به پنل کاربری...");
-      router.replace("/account");
+      router.replace("/");
     } catch (err) {
       setError(err instanceof Error ? err.message : "ارتباط با سرور برقرار نشد.");
     } finally {
