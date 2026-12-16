@@ -670,3 +670,46 @@ input:focus,textarea:focus,select:focus{
  .luxury-intro:before{width:82vw;left:-42%;opacity:.72}
  .luxury-intro:after{width:70vw;right:-34%;bottom:-45%}
 }
+
+
+/* Sticky porcelain header with a graceful navy curved underline */
+.luxury-header{
+ position:sticky!important;
+ top:0!important;
+ z-index:1000!important;
+ height:86px;
+ background:rgba(255,255,255,.97)!important;
+ color:#172943!important;
+ border:0!important;
+ border-bottom:1px solid rgba(24,47,78,.08)!important;
+ box-shadow:0 9px 28px rgba(8,24,48,.10)!important;
+ backdrop-filter:blur(18px);
+ -webkit-backdrop-filter:blur(18px);
+}
+.luxury-header a,.luxury-header button{color:#172943!important}
+.luxury-header .wordmark{color:#10213a!important}
+.luxury-header .wordmark span{color:#314f78!important}
+.luxury-header nav a{color:#263d5d!important}
+.luxury-header nav a:hover{color:#5278aa!important}
+.luxury-header:after{
+ content:"";
+ position:absolute;
+ left:4%;
+ right:4%;
+ bottom:-8px;
+ height:16px;
+ pointer-events:none;
+ border-bottom:3px solid #142e52;
+ border-radius:0 0 50% 50% / 0 0 100% 100%;
+ filter:drop-shadow(0 3px 3px rgba(10,30,58,.15));
+}
+.luxury-header .bag{color:#172943!important}
+.luxury-header .bag b{background:#172f52!important;color:#fff!important}
+.luxury-header .user-avatar{
+ background:linear-gradient(145deg,#52749f,#142b4c)!important;
+ color:#fff!important;
+}
+@media(max-width:600px){
+ .luxury-header{height:72px;padding:0 4%!important}
+ .luxury-header:after{left:7%;right:7%;height:13px;bottom:-7px;border-bottom-width:2px}
+}
