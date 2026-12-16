@@ -247,3 +247,95 @@ main{background:transparent}
  }
  .product-detail-copy{padding:20px!important}
 }
+
+
+/* LUMIERE — one fixed, sculptural 3D atmosphere behind the entire site */
+html{min-height:100%;background:#07162f}
+body{
+ min-height:100vh;
+ background:transparent!important;
+ position:relative;
+ isolation:isolate;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ pointer-events:none;
+ background:
+  radial-gradient(ellipse at 16% 18%,rgba(67,126,198,.48) 0%,rgba(31,73,126,.18) 23%,transparent 47%),
+  radial-gradient(ellipse at 88% 22%,rgba(115,102,190,.25) 0%,transparent 39%),
+  radial-gradient(ellipse at 75% 88%,rgba(48,103,166,.35) 0%,transparent 43%),
+  radial-gradient(ellipse at 30% 100%,rgba(22,55,103,.5) 0%,transparent 45%),
+  linear-gradient(135deg,#07152d 0%,#102c52 36%,#142b50 62%,#09182f 100%);
+}
+body:after{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ opacity:.24;
+ background:
+  radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(1,9,23,.55) 100%),
+  repeating-linear-gradient(125deg,transparent 0 78px,rgba(207,225,249,.055) 79px,transparent 81px),
+  repeating-linear-gradient(35deg,transparent 0 118px,rgba(207,225,249,.035) 119px,transparent 121px);
+}
+/* Sections are translucent porcelain panels, revealing the fixed backdrop */
+.announcement,.luxury-header,.luxury-intro,.luxury-products,.luxury-footer,
+.auth-page,.account-page,.cart-page,.checkout-page,.product-detail-page,.quiz-page{
+ background:transparent!important;
+}
+.luxury-hero{
+ background:
+  radial-gradient(ellipse at 76% 45%,rgba(91,145,207,.32),transparent 48%),
+  linear-gradient(105deg,rgba(246,250,255,.97) 0%,rgba(246,250,255,.94) 49%,rgba(207,225,246,.88) 49%,rgba(207,225,246,.88) 100%)!important;
+ border-top:1px solid rgba(220,236,255,.24);
+ border-bottom:1px solid rgba(220,236,255,.24);
+}
+.luxury-intro{
+ background:linear-gradient(180deg,rgba(248,251,255,.96),rgba(226,237,251,.91))!important;
+}
+.luxury-products{
+ background:linear-gradient(135deg,rgba(207,223,243,.94),rgba(238,244,253,.96) 52%,rgba(210,222,243,.93))!important;
+}
+.luxury-routine{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(77,127,190,.68),transparent 56%),
+  linear-gradient(120deg,rgba(5,19,42,.98),rgba(18,53,96,.98) 55%,rgba(8,22,47,.99))!important;
+}
+.luxury-footer{
+ background:linear-gradient(110deg,rgba(4,14,31,.99),rgba(14,42,78,.99) 58%,rgba(5,17,37,.99))!important;
+}
+.auth-page,.account-page,.cart-page,.checkout-page,.product-detail-page,.quiz-page{
+ background:transparent!important;
+}
+.auth-panel,.account-content,.checkout-panel,.quiz-panel,.cart-summary,.empty-cart{
+ background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(232,241,253,.94))!important;
+ backdrop-filter:blur(12px);
+}
+.account-header{
+ background:rgba(248,251,255,.94)!important;
+ backdrop-filter:blur(14px);
+}
+.cart-item,.order-card,.quiz-product{
+ background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(231,240,252,.94))!important;
+}
+.product-detail-image{
+ background:radial-gradient(circle at 50% 35%,#fff 0%,#d1e2f8 58%,#8faed4 100%)!important;
+}
+.product-detail-copy{
+ background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(226,238,253,.9))!important;
+ backdrop-filter:blur(10px);
+}
+.luxury-header{
+ background:rgba(250,252,255,.96)!important;
+ backdrop-filter:blur(16px);
+}
+@media(prefers-reduced-transparency:reduce){
+ .auth-panel,.account-content,.checkout-panel,.quiz-panel,.cart-summary,.empty-cart,
+ .account-header,.cart-item,.order-card,.quiz-product,.product-detail-copy{
+  backdrop-filter:none;
+ }
+}
