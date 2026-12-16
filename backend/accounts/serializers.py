@@ -57,16 +57,24 @@ class LoginSerializer(serializers.Serializer):
 
 class ProfileSerializer(serializers.ModelSerializer):
     full_name = serializers.CharField(source="first_name", max_length=150)
-    phone = serializers.CharField(source="profile.phone", max_length=20)
+    phone = serializers.CharField(max_length=20, required=False, write_only=True)
 
     class Meta:
         model = User
         fields = ["id", "full_name", "email", "phone"]
         read_only_fields = ["id", "email"]
 
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        try:
+            data["phone"] = instance.profile.phone
+        except UserProfile.DoesNotExist:
+            data["phone"] = ""
+        return data
+
     def update(self, instance, validated_data):
-        profile_data = validated_data.pop("profile", {})
+        phone = validated_data.pop("phone", None)
         instance = super().update(instance, validated_data)
-        if "phone" in profile_data:
-            UserProfile.objects.update_or_create(user=instance, defaults={"phone": profile_data["phone"]})
+        if phone is not None:
+            UserProfile.objects.update_or_create(user=instance, defaults={"phone": phone.strip()})
         return instance
