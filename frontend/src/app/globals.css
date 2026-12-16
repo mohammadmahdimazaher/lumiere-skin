@@ -713,3 +713,38 @@ input:focus,textarea:focus,select:focus{
  .luxury-header{height:72px;padding:0 4%!important}
  .luxury-header:after{left:7%;right:7%;height:13px;bottom:-7px;border-bottom-width:2px}
 }
+
+
+/* Decorative navy contour lines ON the white header surface */
+.luxury-header{
+ overflow:visible;
+ background:
+  radial-gradient(ellipse 75% 125% at 50% -72%,transparent 68%,rgba(20,46,82,.10) 68.5%,transparent 69.2%),
+  radial-gradient(ellipse 88% 145% at 50% -76%,transparent 69%,rgba(20,46,82,.085) 69.4%,transparent 70%),
+  radial-gradient(ellipse 102% 165% at 50% -81%,transparent 69.5%,rgba(20,46,82,.07) 69.9%,transparent 70.5%),
+  radial-gradient(ellipse 118% 190% at 50% -87%,transparent 70%,rgba(20,46,82,.055) 70.4%,transparent 71%),
+  rgba(255,255,255,.97)!important;
+}
+.luxury-header:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ opacity:.7;
+ background:
+  radial-gradient(ellipse 48% 150% at 8% -85%,transparent 72%,rgba(20,46,82,.12) 72.7%,transparent 73.5%),
+  radial-gradient(ellipse 55% 165% at 92% -90%,transparent 72%,rgba(20,46,82,.10) 72.6%,transparent 73.4%);
+}
+.luxury-header>*{position:relative;z-index:1}
+.luxury-header:after{
+ left:4%;
+ right:4%;
+ bottom:-8px;
+ height:16px;
+ border-bottom:3px solid #142e52;
+}
+@media(max-width:600px){
+ .luxury-header:before{opacity:.42}
+ .luxury-header{background-size:100% 100%}
+}
